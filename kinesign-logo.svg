@@ -1,0 +1,42 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" width="260" height="180" fill="none">
+  <g fill="#F4F3EE">
+    <g id="left-hand">
+      <rect x="44" y="135" width="32" height="10" rx="3" transform="rotate(28 44 135)" />
+      <rect x="50" y="126" width="32" height="6" rx="2" transform="rotate(28 50 126)" />
+      <path d="M58 88 C55 103, 55 114, 57 121 L83 134 C90 126, 97 115, 100 105 L85 97 C80 104, 72 101, 71 89 Z" />
+      <rect x="91" y="83" width="13" height="16" rx="4" transform="rotate(34 91 83)" />
+      <path d="M101 69 C105 64, 112 63, 115 67 C118 71, 115 78, 109 83 L99 76 Z" />
+      <rect x="75" y="68" width="11" height="15" rx="3" transform="rotate(14 75 68)" />
+      <rect x="79" y="51" width="11" height="14" rx="3" transform="rotate(16 79 51)" />
+      <path d="M84 48 L94 51 C96 42, 95 35, 91 34 C87 33, 84 40, 84 48 Z" />
+      <rect x="66" y="62" width="10" height="17" rx="3" transform="rotate(11 66 62)" />
+      <rect x="70" y="43" width="10" height="16" rx="3" transform="rotate(13 70 43)" />
+      <path d="M75 40 L84 42 C86 32, 85 24, 81 23 C77 22, 75 31, 75 40 Z" />
+      <rect x="59" y="62" width="9" height="16" rx="3" transform="rotate(8 59 62)" />
+      <rect x="62" y="44" width="9" height="15" rx="3" transform="rotate(10 62 44)" />
+      <path d="M66 41 L74 43 C76 34, 75 27, 71 26 C68 25, 66 33, 66 41 Z" />
+      <rect x="53" y="66" width="8" height="14" rx="3" transform="rotate(5 53 66)" />
+      <rect x="55" y="51" width="8" height="13" rx="3" transform="rotate(7 55 51)" />
+      <path d="M58 48 L65 49 C66 42, 65 36, 62 35 C59 35, 58 41, 58 48 Z" />
+    </g>
+    <g id="right-hand" transform="translate(260, 0) scale(-1, 1)">
+      <rect x="44" y="135" width="32" height="10" rx="3" transform="rotate(28 44 135)" />
+      <rect x="50" y="126" width="32" height="6" rx="2" transform="rotate(28 50 126)" />
+      <path d="M58 88 C55 103, 55 114, 57 121 L83 134 C90 126, 97 115, 100 105 L85 97 C80 104, 72 101, 71 89 Z" />
+      <rect x="91" y="83" width="13" height="16" rx="4" transform="rotate(34 91 83)" />
+      <path d="M101 69 C105 64, 112 63, 115 67 C118 71, 115 78, 109 83 L99 76 Z" />
+      <rect x="75" y="68" width="11" height="15" rx="3" transform="rotate(14 75 68)" />
+      <rect x="79" y="51" width="11" height="14" rx="3" transform="rotate(16 79 51)" />
+      <path d="M84 48 L94 51 C96 42, 95 35, 91 34 C87 33, 84 40, 84 48 Z" />
+      <rect x="66" y="62" width="10" height="17" rx="3" transform="rotate(11 66 62)" />
+      <rect x="70" y="43" width="10" height="16" rx="3" transform="rotate(13 70 43)" />
+      <path d="M75 40 L84 42 C86 32, 85 24, 81 23 C77 22, 75 31, 75 40 Z" />
+      <rect x="59" y="62" width="9" height="16" rx="3" transform="rotate(8 59 62)" />
+      <rect x="62" y="44" width="9" height="15" rx="3" transform="rotate(10 62 44)" />
+      <path d="M66 41 L74 43 C76 34, 75 27, 71 26 C68 25, 66 33, 66 41 Z" />
+      <rect x="53" y="66" width="8" height="14" rx="3" transform="rotate(5 53 66)" />
+      <rect x="55" y="51" width="8" height="13" rx="3" transform="rotate(7 55 51)" />
+      <path d="M58 48 L65 49 C66 42, 65 36, 62 35 C59 35, 58 41, 58 48 Z" />
+    </g>
+  </g>
+</svg>

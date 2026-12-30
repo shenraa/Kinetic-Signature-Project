@@ -1,0 +1,790 @@
+﻿/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-match: var(--match);
+  --color-match-soft: var(--match-soft);
+  --color-match-ink: var(--match-ink);
+  --color-adjust: var(--adjust);
+  --color-adjust-soft: var(--adjust-soft);
+  --color-adjust-ink: var(--adjust-ink);
+  --color-stage: var(--stage);
+  --color-stage-foreground: var(--stage-foreground);
+  --color-stage-muted: var(--stage-muted);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.5rem;
+  color-scheme: dark;
+  /* Nocturne Jade & Champagne Studio palette */
+  --background: oklch(0.184 0.011 224); /* #0E1316 deep petroleum slate */
+  --foreground: oklch(0.969 0.008 88); /* #F7F5F0 warm porcelain white */
+  --card: oklch(0.222 0.014 224); /* #151C20 frosted petroleum glass */
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.222 0.014 224);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.818 0.101 82); /* #E5C07B muted champagne gold */
+  --primary-foreground: oklch(0.197 0.013 224); /* #11171A deep petroleum ink */
+  --text-primary: #f7f5f0;
+  --text-muted: #8fa8b8;
+  --accent-gold: #e5c07b;
+  --surface-card: #151c20;
+  --bg-canvas: #0e1316;
+  --secondary: oklch(0.251 0.017 224); /* #1A2328 */
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.251 0.017 224);
+  --muted-foreground: oklch(0.716 0.036 236); /* #8FA8B8 mist steel */
+  --accent: oklch(0.278 0.036 84); /* subtle champagne-petroleum tint */
+  --accent-foreground: oklch(0.818 0.101 82); /* #E5C07B muted champagne gold */
+  --destructive: oklch(0.62 0.21 25);
+  --destructive-foreground: oklch(0.98 0.005 240);
+  --border: oklch(0.303 0.019 226); /* #253037 slate-teal border */
+  --input: oklch(0.303 0.019 226);
+  --ring: oklch(0.818 0.101 82); /* #E5C07B muted champagne gold */
+  /* Strictly isolated live hand-tracking feedback colors */
+  --match: oklch(0.696 0.149 162.48); /* #10B981 emerald */
+  --match-soft: oklch(0.265 0.052 164);
+  --match-ink: oklch(0.845 0.13 164); /* #6EE7B7 crisp emerald text */
+  --adjust: oklch(0.769 0.165 70.08); /* #F59E0B amber */
+  --adjust-soft: oklch(0.255 0.048 74);
+  --adjust-ink: oklch(0.86 0.14 82); /* #FCD34D */
+  --stage: oklch(0.165 0.01 226); /* #0B0F12 deep petroleum stage */
+  --stage-foreground: oklch(0.969 0.008 88); /* #F7F5F0 */
+  --stage-muted: oklch(0.716 0.036 236); /* #8FA8B8 */
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.35), 0 10px 28px -12px oklch(0 0 0 / 0.5);
+  --shadow-lift: 0 2px 6px oklch(0 0 0 / 0.45), 0 22px 48px -18px oklch(0 0 0 / 0.65);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --chart-1: var(--match);
+  --chart-2: var(--adjust);
+  --chart-3: var(--muted-foreground);
+  --chart-4: var(--border);
+  --chart-5: var(--foreground);
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+html.light {
+  color-scheme: light;
+  /* Warm Studio Alabaster light palette */
+  --text-primary: #12181c;
+  --text-muted: #52636e;
+  --accent-gold: #a6761e;
+  --surface-card: #ffffff;
+  --bg-canvas: #f5f2eb;
+  --background: #f5f2eb;
+  --foreground: #12181c;
+  --card: #ffffff;
+  --card-foreground: #12181c;
+  --popover: #ffffff;
+  --popover-foreground: #12181c;
+  --primary: #a6761e;
+  --primary-foreground: #ffffff;
+  --secondary: #faf8f4;
+  --secondary-foreground: #12181c;
+  --muted: #ece8de;
+  --muted-foreground: #52636e;
+  --accent: rgba(166, 118, 30, 0.12);
+  --accent-foreground: #a6761e;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e2dfd7;
+  --input: #e2dfd7;
+  --ring: #a6761e;
+  --match: #059669;
+  --match-soft: rgba(16, 185, 129, 0.12);
+  --match-ink: #047857;
+  --adjust: #d97706;
+  --adjust-soft: rgba(245, 158, 11, 0.14);
+  --adjust-ink: #b45309;
+  --stage: #f5f2eb;
+  --stage-foreground: #12181c;
+  --stage-muted: #52636e;
+  --shadow-card: 0 1px 2px rgba(18, 24, 28, 0.05), 0 8px 24px -12px rgba(18, 24, 28, 0.09);
+  --shadow-lift: 0 2px 6px rgba(18, 24, 28, 0.06), 0 18px 40px -18px rgba(18, 24, 28, 0.14);
+  --sidebar: #f5f2eb;
+  --sidebar-foreground: #12181c;
+  --sidebar-primary: #a6761e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(166, 118, 30, 0.12);
+  --sidebar-accent-foreground: #a6761e;
+  --sidebar-border: #e2dfd7;
+  --sidebar-ring: #a6761e;
+}
+
+/* Warm Studio Alabaster mappings for hardcoded dark studio utility classes */
+html.light .studio-obsidian-bg {
+  background-color: #f5f2eb;
+  background-image: linear-gradient(180deg, #faf8f4 0%, #f5f2eb 55%, #ece8de 100%);
+}
+
+html.light .studio-dot-grid {
+  background-image: radial-gradient(#d8d4ca 1.5px, transparent 1.5px);
+}
+
+html.light .studio-scrollbar {
+  scrollbar-color: #d8d4ca transparent;
+}
+html.light .studio-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #d8d4ca;
+}
+html.light .studio-scrollbar::-webkit-scrollbar-thumb:hover,
+html.light .studio-scrollbar::-webkit-scrollbar-thumb:active {
+  background-color: var(--accent-gold);
+}
+
+html.light .dictionary-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(166, 118, 30, 0.55);
+}
+html.light .dictionary-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent-gold);
+}
+
+/* Canvas & elevated surfaces */
+html.light .bg-\[\#0E1316\],
+html.light .bg-\[\#0E1316\]\/95,
+html.light .bg-\[\#0E1316\]\/90,
+html.light .bg-\[\#0E1316\]\/85,
+html.light .bg-\[\#0E1316\]\/80,
+html.light .bg-\[\#0B0F12\] {
+  background-color: var(--bg-canvas) !important;
+}
+
+html.light .bg-\[\#11171A\],
+html.light .bg-\[\#11171A\]\/80,
+html.light .bg-\[\#141A1E\],
+html.light .bg-\[\#141A1E\]\/80,
+html.light .bg-\[\#141A1E\]\/70,
+html.light .bg-\[\#141A1E\]\/65,
+html.light .bg-\[\#151C20\],
+html.light .bg-\[\#151C20\]\/90,
+html.light .bg-\[\#151C20\]\/80,
+html.light .bg-\[\#151C20\]\/60 {
+  background-color: var(--surface-card) !important;
+}
+
+html.light .bg-\[\#161E23\],
+html.light .bg-\[\#182126\],
+html.light .bg-\[\#192126\],
+html.light .bg-\[\#1A2328\],
+html.light .bg-\[\#0F1518\] {
+  background-color: #faf8f4 !important;
+}
+
+html.light .hover\:bg-\[\#151C20\]\/60:hover,
+html.light .hover\:bg-\[\#141A1E\]\/65:hover,
+html.light .hover\:bg-\[\#1A2328\]:hover,
+html.light .hover\:bg-\[\#253037\]:hover {
+  background-color: #efece5 !important;
+}
+
+/* Keep light hover tint subtle instead of dark hover:bg-white/5 */
+html.light .hover\:bg-white\/5:hover {
+  background-color: rgba(18, 24, 28, 0.05) !important;
+}
+
+/* Hairline warm borders */
+html.light .border-\[\#232D33\],
+html.light .border-\[\#232D33\]\/75,
+html.light .border-\[\#253037\],
+html.light .border-\[\#253037\]\/80,
+html.light .border-\[\#253037\]\/75,
+html.light .border-\[\#253037\]\/60,
+html.light .border-\[\#253037\]\/50 {
+  border-color: #e2dfd7 !important;
+}
+
+/* Crisp deep slate typography & muted slate secondary */
+html.light .text-\[\#F7F5F0\],
+html.light .text-\[\#F7F5F0\]\/90,
+html.light .text-\[\#F7F5F0\]\/85,
+html.light .text-\[\#F7F5F0\]\/80,
+html.light .hover\:text-\[\#F7F5F0\]:hover {
+  color: #12181c !important;
+}
+
+html.light .text-\[\#8FA8B8\],
+html.light .text-\[\#8FA8B8\]\/85,
+html.light .text-\[\#8FA8B8\]\/80,
+html.light .text-\[\#8FA8B8\]\/75,
+html.light .text-\[\#8FA8B8\]\/70,
+html.light .text-\[\#8FA8B8\]\/65,
+html.light .placeholder\:text-\[\#8FA8B8\]\/70::placeholder,
+html.light .placeholder\:text-\[\#8FA8B8\]\/65::placeholder {
+  color: #52636e !important;
+}
+
+html.light .hover\:text-\[\#8FA8B8\]:hover {
+  color: #12181c !important;
+}
+
+/* Burnished gold accent for strong daylight contrast across icons, borders, and dividers */
+html.light .text-\[\#E5C07B\],
+html.light .hover\:text-\[\#E5C07B\]:hover,
+html.light .hover\:text-\[\#F3D89C\]:hover {
+  color: var(--accent-gold) !important;
+}
+
+html.light .stroke-\[\#E5C07B\] {
+  stroke: var(--accent-gold) !important;
+}
+
+html.light .stroke-\[\#F7F5F0\] {
+  stroke: var(--text-primary) !important;
+}
+
+html.light .stroke-\[\#8FA8B8\] {
+  stroke: var(--text-muted) !important;
+}
+
+html.light .fill-\[\#E5C07B\] {
+  fill: var(--accent-gold) !important;
+}
+
+html.light .bg-\[\#E5C07B\] {
+  background-color: var(--accent-gold) !important;
+}
+
+html.light .bg-\[\#E5C07B\]\/12,
+html.light .bg-\[\#E5C07B\]\/15,
+html.light .bg-\[\#E5C07B\]\/18 {
+  background-color: rgba(166, 118, 30, 0.14) !important;
+}
+
+html.light .border-\[\#E5C07B\],
+html.light .border-\[\#E5C07B\]\/60,
+html.light .border-\[\#E5C07B\]\/55,
+html.light .border-\[\#E5C07B\]\/50,
+html.light .hover\:border-\[\#E5C07B\]\/50:hover,
+html.light .focus\:border-\[\#E5C07B\]:focus {
+  border-color: var(--accent-gold) !important;
+}
+
+html.light .bg-\[\#E5C07B\].text-\[\#0E1316\],
+html.light .hover\:bg-\[\#E5C07B\].hover\:text-\[\#0E1316\]:hover {
+  color: #ffffff !important;
+}
+
+/* Keep active 3D stage background soft warm alabaster */
+html.light .bg-\[\#0B0F12\].stage-viewport,
+html.light .stage-viewport {
+  background-color: var(--bg-canvas) !important;
+}
+
+/* Keep reset danger button readable in light mode */
+html.light .bg-\[\#3B1219\]\/75 {
+  background-color: #fef2f2 !important;
+  color: #b91c1c !important;
+  border-color: rgba(220, 38, 38, 0.35) !important;
+}
+html.light .bg-\[\#3B1219\]\/75:hover {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-size: 100%;
+    transition: font-size 150ms ease;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  p,
+  h2,
+  legend,
+  label,
+  [role="status"] {
+    white-space: pre-line;
+  }
+
+  button,
+  [role="button"],
+  [role="switch"],
+  a,
+  select,
+  input {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"],
+  a {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease,
+      transform 150ms var(--ease-spring),
+      opacity 150ms ease;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+
+@utility tap {
+  min-height: 44px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+
+@utility studio-obsidian-bg {
+  background-color: #0e1316;
+  background-image: linear-gradient(180deg, #11171a 0%, #0e1316 50%, #0b0f12 100%);
+}
+
+@utility studio-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 74% at 50% 48%, #000 32%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 74% at 50% 48%, #000 32%, transparent 100%);
+}
+
+@utility orb-emerald {
+  animation: sp-orb-emerald 14s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@utility orb-teal {
+  animation: sp-orb-teal 14s ease-in-out -5s infinite alternate;
+  will-change: transform, opacity;
+}
+
+@utility orb-amber {
+  animation: sp-orb-amber 15s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes sp-orb-emerald {
+  0% {
+    transform: translate3d(-34px, -14px, 0) scale(0.92);
+    opacity: 0.58;
+  }
+  50% {
+    transform: translate3d(18px, 22px, 0) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(42px, -10px, 0) scale(0.98);
+    opacity: 0.72;
+  }
+}
+
+@keyframes sp-orb-teal {
+  0% {
+    transform: translate3d(-18px, 12px, 0) scale(0.94);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(38px, -30px, 0) scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-28px, -18px, 0) scale(0.92);
+    opacity: 0.68;
+  }
+}
+
+@keyframes sp-orb-amber {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(-24px, -18px, 0) scale(1.09);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(18px, -10px, 0) scale(1.02);
+    opacity: 0.86;
+  }
+}
+
+@utility studio-tile-glow {
+  border-color: #e5c07b;
+}
+
+@utility spotlight-surface {
+  background: transparent;
+}
+
+@utility spotlight-border {
+  display: none;
+}
+
+@utility studio-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #2a353d transparent;
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: #2a353d;
+    border-radius: 2px;
+  }
+  &::-webkit-scrollbar-thumb:hover,
+  &::-webkit-scrollbar-thumb:active {
+    background-color: #e5c07b;
+  }
+}
+
+@utility dictionary-scrollbar {
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(229, 192, 123, 0.7);
+    border-radius: 9999px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: #e5c07b;
+  }
+  &::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .dictionary-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(229, 192, 123, 0.7) transparent;
+  }
+}
+
+@utility fade-up {
+  animation: sp-fade-up 220ms var(--ease-spring) both;
+}
+
+@keyframes sp-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 18mm;
+  }
+  body {
+    background: white;
+  }
+}
+
+/* === KineSign Warm Alabaster Light Mode System === */
+html.light,
+html.light body {
+  background-color: #f6f4ef !important;
+  color: #11171a !important;
+  color-scheme: light;
+}
+
+/* Studio Canvas & Surface Layers (Main Menu, Settings, Dictionary, Quick Speak, About) */
+html.light .bg-\[\#0B0F12\],
+html.light .bg-\[\#0E1316\],
+html.light .bg-\[\#0E1316\]\/95,
+html.light .bg-\[\#0E1316\]\/90,
+html.light .bg-\[\#0E1316\]\/80 {
+  background-color: #f6f4ef !important;
+}
+
+html.light .bg-\[\#11171A\],
+html.light .bg-\[\#11171A\]\/95,
+html.light .bg-\[\#11171A\]\/90,
+html.light .bg-\[\#11171A\]\/85,
+html.light .bg-\[\#11171A\]\/80,
+html.light .bg-\[\#141A1E\],
+html.light .bg-\[\#141A1E\]\/95,
+html.light .bg-\[\#141A1E\]\/80,
+html.light .bg-\[\#141A1E\]\/65 {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-\[\#192126\],
+html.light .bg-\[\#192126\]\/95,
+html.light .bg-\[\#1A2126\],
+html.light .bg-\[\#1A2126\]\/95,
+html.light .bg-\[\#1E272D\],
+html.light .bg-\[\#1E262C\],
+html.light .bg-\[\#232D33\],
+html.light .bg-\[\#253037\],
+html.light .bg-\[\#2C3840\],
+html.light .bg-\[\#37464F\] {
+  background-color: #ece8df !important;
+}
+
+/* Dot-grid & radial studio backdrops on Main Menu */
+html.light [style*="radial-gradient"] {
+  background-image: radial-gradient(rgba(17, 23, 26, 0.14) 1px, transparent 1px) !important;
+}
+
+/* Primary & Secondary Typography */
+html.light .text-\[\#F7F5F0\],
+html.light .text-\[\#F7F5F0\]\/90,
+html.light .text-\[\#E6ECF0\],
+html.light .text-\[\#D8DEE4\],
+html.light .text-white {
+  color: #11171a !important;
+}
+
+html.light .text-\[\#8FA8B8\],
+html.light .text-\[\#8FA8B8\]\/80,
+html.light .text-\[\#8FA8B8\]\/75,
+html.light .text-\[\#8FA8B8\]\/65 {
+  color: #4b5563 !important;
+}
+
+/* Warm Antique Gold Accents (high contrast on light alabaster & white) */
+html.light .text-\[\#E5C07B\],
+html.light .text-\[\#D69E2E\] {
+  color: #9a6b16 !important;
+}
+
+html.light .bg-\[\#E5C07B\] {
+  background-color: #c58f24 !important;
+  color: #ffffff !important;
+}
+
+html.light .bg-\[\#E5C07B\] * {
+  color: #ffffff !important;
+}
+
+/* Keep White Card Icons & SVG Logo Hands Crisp in Light Mode */
+html.light svg.text-\[\#F7F5F0\],
+html.light .text-\[\#F7F5F0\] svg {
+  color: #11171a !important;
+}
+
+html.light svg.text-\[\#E5C07B\],
+html.light .text-\[\#E5C07B\] svg {
+  color: #9a6b16 !important;
+}
+
+/* Hairline Borders & Dividers */
+html.light .border-\[\#232D33\],
+html.light .border-\[\#232D33\]\/75,
+html.light .border-\[\#253037\],
+html.light .border-\[\#253037\]\/80,
+html.light .border-\[\#2C3840\],
+html.light .border-white\/10,
+html.light .border-white\/5 {
+  border-color: #dcd6ca !important;
+}
+
+/* Inputs, Selects & Dropdown Popovers */
+html.light input,
+html.light textarea,
+html.light select,
+html.light option {
+  background-color: #ffffff !important;
+  color: #11171a !important;
+  border-color: #d4cec1 !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+/* Hover States */
+html.light .hover\:bg-white\/5:hover,
+html.light .hover\:bg-\[\#141A1E\]\/65:hover,
+html.light .hover\:bg-\[\#192126\]:hover {
+  background-color: #efece4 !important;
+}
+
+html.light .hover\:text-\[\#F7F5F0\]:hover {
+  color: #11171a !important;
+}
+
+html.light .hover\:text-\[\#E5C07B\]:hover {
+  color: #9a6b16 !important;
+}
+
+/* Override dark linear-gradient on StudioLauncher & studio dot matrix in Light Mode */
+html.light [data-testid="studio-launcher"],
+html.light .bg-gradient-to-b {
+  background-image: linear-gradient(to bottom, #f9f7f2, #f4f1ea, #ede9df) !important;
+  background-color: #f6f4ef !important;
+  color: #11171a !important;
+}
+
+html.light .studio-dot-grid {
+  background-image: radial-gradient(rgba(17, 23, 26, 0.3) 1.55px, transparent 1.55px) !important;
+}
+
+html.light [data-testid="studio-launcher"] svg {
+  color: #11171a !important;
+}
+
+/* Fix unmapped dark opacity surfaces in Light Mode (QuickSpeak sign gloss pills, SayToSign, SignToSay) */
+html.light .bg-\[\#0B0F12\]\/90,
+html.light .bg-\[\#0E1316\]\/70,
+html.light .bg-\[\#0E1316\]\/85 {
+  background-color: #ece8df !important;
+}
+
+html.light .bg-\[\#141A1E\]\/75,
+html.light .bg-\[\#182126\]\/80 {
+  background-color: #ffffff !important;
+}
+
+/* Force high-contrast Light Mode pills on QuickSpeak Sign Gloss Sequence */
+html.light [aria-label="Sign gloss sequence"] > span {
+  background-color: #ece8df !important;
+  color: #11171a !important;
+  border-color: #d4cec1 !important;
+}
+
+html.light [aria-label="Sign gloss sequence"] > span[class*="E5C07B"] {
+  background-color: rgba(166, 118, 30, 0.14) !important;
+  color: #9a6b16 !important;
+  border-color: rgba(166, 118, 30, 0.55) !important;
+}
+
+/* Force crisp white text on inactive QuickSpeak sign gloss pills */
+html.light [aria-label="Sign gloss sequence"] > span:not([class*="E5C07B"]) { color: #11171a !important; background-color: #ece8df !important; border-color: #c9c2b5 !important; }
+
+/* Soften sharp 2px/3px box corners across cards, tabs, buttons, and controls */
+.rounded-\[2px\] {
+  border-radius: 0.5rem !important;
+}
+.rounded-\[3px\] {
+  border-radius: 0.625rem !important;
+}

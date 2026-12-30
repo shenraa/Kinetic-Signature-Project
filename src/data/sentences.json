@@ -1,0 +1,88 @@
+{
+  "trailingOrder": ["MAHU", "TIDAK"],
+  "templates": [
+    {
+      "id": "want_item",
+      "signOrder": ["[ITEM]", "MAHU"],
+      "swappableItems": ["AIR", "MAKAN", "MINUM", "TOLONG"],
+      "sayEn": "I want {ITEM}.",
+      "sayBm": "Saya mahu {ITEM}.",
+      "wordsEn": { "AIR": "water", "MAKAN": "to eat", "MINUM": "a drink", "TOLONG": "help" },
+      "wordsBm": { "AIR": "air", "MAKAN": "makan", "MINUM": "minum", "TOLONG": "tolong" }
+    },
+    {
+      "id": "not_want_item",
+      "signOrder": ["[ITEM]", "MAHU", "TIDAK"],
+      "swappableItems": ["AIR", "MAKAN", "MINUM", "TOLONG"],
+      "sayEn": "I do not want {ITEM}.",
+      "sayBm": "Saya tidak mahu {ITEM}.",
+      "wordsEn": { "AIR": "water", "MAKAN": "to eat", "MINUM": "a drink", "TOLONG": "help" },
+      "wordsBm": { "AIR": "air", "MAKAN": "makan", "MINUM": "minum", "TOLONG": "tolong" }
+    },
+    {
+      "id": "item_hot",
+      "signOrder": ["[ITEM]", "PANAS"],
+      "swappableItems": ["AIR", "MAKAN", "MINUM"],
+      "sayEn": "The {ITEM} is hot.",
+      "sayBm": "{ITEM} panas.",
+      "wordsEn": { "AIR": "water", "MAKAN": "food", "MINUM": "drink" },
+      "wordsBm": { "AIR": "Air", "MAKAN": "Makanan", "MINUM": "Minuman" }
+    },
+    {
+      "id": "help_item",
+      "signOrder": ["[ITEM]", "TOLONG"],
+      "swappableItems": ["AIR", "MAKAN", "MINUM"],
+      "sayEn": "Please help me with {ITEM}.",
+      "sayBm": "Tolong saya dengan {ITEM}.",
+      "wordsEn": { "AIR": "water", "MAKAN": "food", "MINUM": "a drink" },
+      "wordsBm": { "AIR": "air", "MAKAN": "makanan", "MINUM": "minuman" }
+    },
+    {
+      "id": "not_feeling",
+      "signOrder": ["[ITEM]", "TIDAK"],
+      "swappableItems": ["PANAS", "PENAT", "SAKIT"],
+      "sayEn": "I am not {ITEM}.",
+      "sayBm": "Saya tidak {ITEM}.",
+      "wordsEn": { "PANAS": "hot", "PENAT": "tired", "SAKIT": "in pain" },
+      "wordsBm": { "PANAS": "panas", "PENAT": "penat", "SAKIT": "sakit" }
+    },
+    {
+      "id": "feeling",
+      "signOrder": ["[ITEM]"],
+      "swappableItems": ["PANAS", "PENAT", "SAKIT"],
+      "sayEn": "I am {ITEM}.",
+      "sayBm": "Saya {ITEM}.",
+      "wordsEn": { "PANAS": "hot", "PENAT": "tired", "SAKIT": "in pain" },
+      "wordsBm": { "PANAS": "panas", "PENAT": "penat", "SAKIT": "sakit" }
+    },
+    {
+      "id": "need_help",
+      "signOrder": ["TOLONG"],
+      "swappableItems": [],
+      "sayEn": "I need help.",
+      "sayBm": "Saya perlukan bantuan."
+    },
+    {
+      "id": "wait",
+      "signOrder": ["TUNGGU"],
+      "swappableItems": [],
+      "sayEn": "Please wait a moment.",
+      "sayBm": "Tunggu sekejap."
+    },
+    {
+      "id": "thanks",
+      "signOrder": ["TERIMA_KASIH"],
+      "swappableItems": [],
+      "sayEn": "Thank you.",
+      "sayBm": "Terima kasih."
+    },
+    {
+      "id": "sorry",
+      "signOrder": ["MAAF"],
+      "swappableItems": [],
+      "sayEn": "Sorry.",
+      "sayBm": "Maaf."
+    },
+    { "id": "no", "signOrder": ["TIDAK"], "swappableItems": [], "sayEn": "No.", "sayBm": "Tidak." }
+  ]
+}
